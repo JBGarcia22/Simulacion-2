@@ -1,0 +1,6 @@
+﻿Item,Precio (p),Costo (c),Salvamento (s),Criterio operativo de salvamento
+Bread,$30,$17,$10,Remate al cierre / pan molido
+Cake,$90,$50,$0,Merma total (crema/perecedero)
+Pastry,$55,$31,$20,Descuento fuerte última hora
+Medialuna,$35,$20,$15,Descuento última hora
+Cookies,$25,$14,$10,Remate fácil / mayor vida útil
