@@ -23,13 +23,45 @@ El proyecto se divide en tres etapas principales:
 
 ## Desarrollo
 
-Para validar la implementación en **AnyLogic**, se contrastaron los resultados analíticos del modelo *Newsvendor* obtenidos en `modelo_teorico.ipynb` contra las corridas de simulación registradas en `Img-Vids/` para los cuatro escenarios evaluados: **Entre semana (Lun–Vie)** y **Fin de semana (Sáb–Dom)**, tanto bajo el supuesto de **demanda normal pura** ($D \sim \mathcal{N}(\mu, \sigma)$) como bajo **demanda normal censurada en cero** ($D^+ = \max(D, 0)$).
+### 1. Modelo matemático y su aplicación
 
-### 1. Validación global de la utilidad diaria esperada
+En un establecimiento donde los productos son perecederos y la demanda diaria $D$ es incierta, los gastos por mermas (Producto no vendido) y el costo de oportunidad por faltantes afectan la utilidad del establecimiento. Para encontrar la cantidad optima de produccion se utiliza el **modelo del vendedor de periódicos (*Newsvendor*)**, un modelo de inventarios en los que no hay posibilidad de reorden (Los productos pueden guardarse para el periodo siguiente) cuyo objetivo es encontrar la cantidad óptima $Q^*$ que maximiza la ganancia diaria esperada.
+
+Para cada producto se definen tres parámetros económicos: 
+
+* precio de venta ($p$)
+* costo de producción ($c$) 
+* valor de recuperación o salvamento ($s$) 
+
+de los cuales se obtienen los dos costos de decisión:
+
+- **Costo por faltante** ($c_u = p - c$): ganancia que se deja de percibir por cada unidad demandada que no se pudo atender.
+- **Costo por excedente** ($c_o = c - s$): pérdida neta por cada unidad producida que sobró al cierre.
+
+El balance entre ambos riesgos determina la probabilidad crítica $p_c = \frac{c_o}{c_u + c_o}$. Asumiendo que la demanda diaria sigue una distribución normal con media $\mu$ y desviación estándar $\sigma$, el pedido óptimo se calcula como:
+
+$$Q^* = \mu + z \cdot \sigma$$
+
+donde $z$ es el valor de la distribución normal estándar que permite cubrir una proporción $1 - p_c = \frac{c_u}{c_u + c_o}$ de los días sin agotar inventario.
+
+**Aplicación en el proyecto:**
+
+- **Segmentación de la demanda:** Se estiman $\mu$ y $\sigma$ de forma independiente para cada uno de los 5 productos y para dos tipos de jornada (**entre semana** y **fin de semana**), reflejando el aumento de consumo en sábados y domingos.
+- **Evaluación analítica:** Con cada $Q^*$ se calculan las ventas esperadas, los faltantes, los sobrantes y la ganancia diaria esperada:
+
+$$E[\Pi(Q^*)] = p \cdot E[\text{Ventas}] + s \cdot E[\text{Sobrante}] - c \cdot Q^*$$
+
+- **Validación mediante simulación:** Los parámetros resultantes se cargan en **AnyLogic** para simular miles de jornadas y verificar que el desempeño promedio del sistema coincide con el resultado teórico, evaluando tanto la aproximación normal directa ($D$) como el escenario más realista sin demandas negativas ($D^+ = \max(D, 0)$).
+
+---
+
+Para validar la implementación en **AnyLogic**, se contrastaron los resultados analíticos del modelo calculados en `modelo_teorico.ipynb` contra las simulaciones registradas en `Img-Vids/` para los cuatro escenarios evaluados: **Entre semana (Lun–Vie)** y **Fin de semana (Sáb–Dom)**, tanto bajo el supuesto de **demanda normal pura** ($D \sim \mathcal{N}(\mu, \sigma)$) como bajo **demanda normal censurada en cero** ($D^+ = \max(D, 0)$).
+
+### 2. Validación global de la utilidad diaria esperada
 
 La siguiente tabla compara el *benchmark* teórico $E[\Pi]$ y su intervalo de confianza al 95% (para $N = 10{,}000$ días) contra la utilidad total promedio observada en la simulación:
 
-| Escenario | Benchmark teórico $E[\Pi]$ (USD/MXN) | Desv. Est. diaria (SD) | IC 95% esperado ($N = 10{,}000$) | Simulación AnyLogic | Diferencia | Validación |
+| Escenario | Benchmark teórico $E[\Pi]$ | Desv. Est. diaria (SD) | IC 95% esperado ($N = 10{,}000$) | Simulación AnyLogic | Diferencia | Validación |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Entre semana — Normal pura** | 423.17 | 213.01 | 418.99 – 427.34 (±4.18) | **423.30** | +0.13 (+0.03%) | Dentro del IC 95% |
 | **Fin de semana — Normal pura** | 629.56 | 329.64 | 623.10 – 636.02 (±6.46) | **629.94** | +0.38 (+0.06%) | Dentro del IC 95% |
@@ -40,7 +72,7 @@ En los cuatro escenarios la utilidad simulada converge prácticamente al valor t
 
 ---
 
-### 2. Comparación por producto — Escenario Normal pura ($D \sim \mathcal{N}(\mu, \sigma)$)
+### 3. Comparación por producto — Escenario Normal pura ($D \sim \mathcal{N}(\mu, \sigma)$)
 
 #### Entre semana (Lun–Vie)
 
@@ -72,7 +104,7 @@ Al igual que entre semana, el incremento de demanda de fin de semana (especialme
 
 ---
 
-### 3. Comparación por producto — Escenario Normal censurada en 0 ($D^+ = \max(D, 0)$)
+### 4. Comparación por producto — Escenario Normal censurada en 0 ($D^+ = \max(D, 0)$)
 
 Al truncar la demanda negativa en cero ($D^+ = \max(D, 0)$), se elimina la cola izquierda no física de la distribución normal. Esto mantiene **inalterados los faltantes** (pues dependen solo de $D > Q^*$), pero **incrementa las ventas esperadas y reduce los sobrantes** en los productos con mayor coeficiente de variación ($CV$), elevando la utilidad diaria esperada en `+$14.66` entre semana y `+$19.46` en fin de semana respecto al modelo normal puro.
 
