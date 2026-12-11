@@ -57,6 +57,12 @@ $$E[\Pi(Q^\*)] = p \cdot E[\text{Ventas}] + s \cdot E[\text{Sobrante}] - c \cdot
 
 Para validar la implementación en **AnyLogic**, se contrastaron los resultados analíticos del modelo calculados en `modelo_teorico.ipynb` contra las simulaciones registradas en `Img-Vids/` para los cuatro escenarios evaluados: **Entre semana (Lun–Vie)** y **Fin de semana (Sáb–Dom)**, tanto bajo el supuesto de **demanda normal pura** ($D \sim \mathcal{N}(\mu, \sigma)$) como bajo **demanda normal censurada en cero** ($D^+ = \max(D, 0)$).
 
+
+
+https://github.com/user-attachments/assets/d1d98082-592f-4395-a80f-6dec785f35e4
+
+
+
 ### 2. Validación global de la utilidad diaria esperada
 
 La siguiente tabla compara el *benchmark* teórico $E[\Pi]$ y su intervalo de confianza al 95% (para $N = 10{,}000$ días) contra la utilidad total promedio observada en la simulación:
