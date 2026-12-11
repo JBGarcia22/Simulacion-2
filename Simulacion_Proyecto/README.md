@@ -179,9 +179,11 @@ Los siguientes modelos 3D forman parte de la escena de la panadería (ubicados e
 
 - **Repisas** (`Repisas.glb`) — Diseño propio.
 
-### Otros recursos 3D en el proyecto
+### Otros recursos 
 
 - `ped_3_m.glb`, `person.dae`, `vending_machine.dae` — Activos 3D integrados en `Simulacion_Panaderia/3d/` para la representación de agentes y mobiliario en AnyLogic.
+
+- Imagenes de referencia `/Imagenes` creadas con inteligencia artificial generativa.
 
 ## Fuente de Datos
 
