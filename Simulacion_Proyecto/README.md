@@ -58,6 +58,8 @@ $$E[\Pi(Q^\*)] = p \cdot E[\text{Ventas}] + s \cdot E[\text{Sobrante}] - c \cdot
 Para validar la implementación en **AnyLogic**, se contrastaron los resultados analíticos del modelo calculados en `modelo_teorico.ipynb` contra las simulaciones registradas en `Img-Vids/` para los cuatro escenarios evaluados: **Entre semana (Lun–Vie)** y **Fin de semana (Sáb–Dom)**, tanto bajo el supuesto de **demanda normal pura** ($D \sim \mathcal{N}(\mu, \sigma)$) como bajo **demanda normal censurada en cero** ($D^+ = \max(D, 0)$).
 
 
+En la simulacion se determina la demanda al inicio del día (Asi como las metricas de venta, faltante y sobrantes) y la animacion se ejecuta siguiendo esa demanda. Cada agente muestra el producto que compró y si las existencias se agotaron una X aparece indicando faltante. 
+
 
 https://github.com/user-attachments/assets/d1d98082-592f-4395-a80f-6dec785f35e4
 
