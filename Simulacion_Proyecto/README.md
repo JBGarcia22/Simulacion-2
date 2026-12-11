@@ -49,7 +49,7 @@ donde $z$ es el valor de la distribución normal estándar que permite cubrir un
 - **Segmentación de la demanda:** Se estiman $\mu$ y $\sigma$ de forma independiente para cada uno de los 5 productos y para dos tipos de jornada (**entre semana** y **fin de semana**), reflejando el aumento de consumo en sábados y domingos.
 - **Evaluación analítica:** Con cada $Q^*$ se calculan las ventas esperadas, los faltantes, los sobrantes y la ganancia diaria esperada:
 
-$$E[\Pi(Q^*)] = p \cdot E[\text{Ventas}] + s \cdot E[\text{Sobrante}] - c \cdot Q^*$$
+$$E[\Pi(Q^{*})] = p \cdot E[\text{Ventas}] + s \cdot E[\text{Sobrante}] - c \cdot Q^{*}$$
 
 - **Validación mediante simulación:** Los parámetros resultantes se cargan en **AnyLogic** para simular miles de jornadas y verificar que el desempeño promedio del sistema coincide con el resultado teórico, evaluando tanto la aproximación normal directa ($D$) como el escenario más realista sin demandas negativas ($D^+ = \max(D, 0)$).
 
